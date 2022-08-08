@@ -99,3 +99,31 @@ We'll just build another app against the Sales entity.
 
 ![image20](https://user-images.githubusercontent.com/5446486/183525568-cc3efee4-65bd-451a-beaf-92bd5920bd18.png)
 
+![image21](https://user-images.githubusercontent.com/5446486/183525759-7d7b019f-cc78-4da7-b8c5-76109d3a8db3.png)
+
+![image22](https://user-images.githubusercontent.com/5446486/183525772-e17f0d66-9d43-4a85-931e-46447cb2846f.png)
+
+![image23](https://user-images.githubusercontent.com/5446486/183525787-002498f7-fcf4-4a68-9ef5-ccec33089545.png)
+
+![image24](https://user-images.githubusercontent.com/5446486/183525849-ad516bf0-b503-480c-a1ba-3d941833dc8d.png)
+
+![image25](https://user-images.githubusercontent.com/5446486/183525860-317a7136-f692-4ef7-ae88-d920cae34259.png)
+
+Notice that now there is a hacapsales folder under the app folder.
+
+![image26](https://user-images.githubusercontent.com/5446486/183525957-5121d68a-5f79-4c03-b73f-47e360223525.png)
+
+Also (unfortunately) notice that the mta.yaml file has been rewritten to include the lines necessary to build and deploy the new html5 app.
+
+Rebuild / Redeploy
+
+mbt build ; cf deploy mta_archives/hacap_0.0.1.mtar
+
+Test that things are working properly and if desired, drop another tagged commit.
+
+git tag post_fiori -a -m "Project working after a Fiori App added."
+git push origin --tags
+
+
+
+
