@@ -20,4 +20,82 @@ Welcome to the hacap wiki!
 
 ![image9](https://user-images.githubusercontent.com/5446486/183524924-5a1a1849-256e-49b2-95b0-80b71320362c.png)
 
+![image10](https://user-images.githubusercontent.com/5446486/183525114-daa065e7-64cf-4e25-b4e3-f6944987567c.png)
+
+![image11](https://user-images.githubusercontent.com/5446486/183525130-0f61b086-439f-4968-9162-420553a63319.png)
+
+![image12](https://user-images.githubusercontent.com/5446486/183525143-5ae82bcd-e45e-4591-afe9-19ce5d0ecefa.png)
+
+Open the top level package.json file and change line 8 to version 14.x
+"node": "14.x"
+
+This will be fixed in an upcoming release of the generator.
+
+Check [NOTES.md](http://notes.md/) for info on how to specify which HANA DB to use if more than one are available.
+
+There is an issue with the hdi-deploy archive.  If you watch the logs,you'll see this.
+
+cf logs hacap-db-deployer
+
+errno ENOTFOUND
+network request to http://nginx-redirector.repo-cache.svc.cluster.local/repository/appstudio-npm-group/@sap/hdi-deploy/-/hdi-deploy-4.4.1.tgz failed, reason: getaddrinfo ENOTFOUND nginx-redirector.repo-cache.svc.cluster.local
+
+Create this file: hacap/db/package.jsonx
+--- BEGIN
+{
+  "name": "deploy",
+  "dependencies": {
+    "@sap/hdi-deploy": "^4"
+  },
+  "engines": {
+    "node": "14.x"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/hdi-deploy/deploy.js"
+  }
+}
+--- END
+
+There is a post-build command that copies it into the proper place AFTER the cdx build phase.
+- cp -f db/package.jsonx gen/db/package.json
+
+Note the sample application created by the hana academy generator provides tow html5 applications.
+
+![image13](https://user-images.githubusercontent.com/5446486/183525244-e6a2fdee-5157-4712-a84a-6e8f84e68a64.png)
+
+Note:  After every deploy you must reassign the hacap role collections to your user.
+
+![image14](https://user-images.githubusercontent.com/5446486/183525296-2ad27a89-9559-4d87-955c-d680dd30ac50.png)
+
+
+Also of Note:  Run this command to find the link to the latest NodeJS versions in CF.
+
+ver=$(cf buildpacks | grep nodejs | cut -d '-' -f 4 | cut -d '.' -f 1-3) ; echo ; echo "Browse to this page for nodejs versions available in this buildpack." ; echo ; echo "[https://github.com/cloudfoundry/nodejs-buildpack/releases/tag/$ver](https://github.com/cloudfoundry/python-buildpack/releases/tag/$ver)" ; echo
+
+Browse to this page for nodejs versions available in this buildpack.
+
+https://github.com/cloudfoundry/nodejs-buildpack/releases/tag/v1.7.72
+
+The HTML5 (Fiori and Non-Fiori) app links are located at the subaccount(not space) level.
+
+At this point the project was building and deploying and running properly.  Good time to tag the git commit for future reference.
+
+git tag pre_fiori -a -m "Project working before additional Fiori Apps added."
+git push origin --tags
+
+Now we're going to run the Fiori generator for the application.
+
+![image15](https://user-images.githubusercontent.com/5446486/183525375-20f1e005-0a7a-4bf4-b2db-b93c05ee92f8.png)
+
+![image16](https://user-images.githubusercontent.com/5446486/183525398-e5e74d93-84e0-4911-b139-f12774cdbced.png)
+
+![image17](https://user-images.githubusercontent.com/5446486/183525442-0f27c57f-203f-4cca-87ce-131c1f0ffa7e.png)
+
+We'll just build another app against the Sales entity.
+
+![image18](https://user-images.githubusercontent.com/5446486/183525550-efce5af6-f383-47d4-a30b-e659e10f5fb6.png)
+
+![image19](https://user-images.githubusercontent.com/5446486/183525558-48479e6a-87a9-407b-bf1d-9c3803c52c92.png)
+
+![image20](https://user-images.githubusercontent.com/5446486/183525568-cc3efee4-65bd-451a-beaf-92bd5920bd18.png)
 
